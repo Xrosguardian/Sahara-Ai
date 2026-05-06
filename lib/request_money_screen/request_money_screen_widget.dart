@@ -36,6 +36,8 @@ class _RequestMoneyScreenWidgetState extends State<RequestMoneyScreenWidget> {
 
     _model.textController2 ??= TextEditingController();
     _model.textFieldFocusNode2 ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

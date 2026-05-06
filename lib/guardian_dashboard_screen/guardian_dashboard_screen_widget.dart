@@ -50,6 +50,8 @@ class _GuardianDashboardScreenWidgetState
       _model.pendingCount = _model.pendingRequestsList!.length;
       safeSetState(() {});
     });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

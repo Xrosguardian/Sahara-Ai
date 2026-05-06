@@ -36,6 +36,8 @@ class _TransactionHistoryScreenWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => TransactionHistoryScreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

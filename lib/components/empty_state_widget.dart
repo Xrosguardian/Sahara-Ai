@@ -37,6 +37,8 @@ class _EmptyStateWidgetState extends State<EmptyStateWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => EmptyStateModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

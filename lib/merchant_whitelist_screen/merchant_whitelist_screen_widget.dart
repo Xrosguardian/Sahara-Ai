@@ -33,6 +33,8 @@ class _MerchantWhitelistScreenWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => MerchantWhitelistScreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

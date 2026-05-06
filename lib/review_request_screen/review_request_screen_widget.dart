@@ -40,6 +40,7 @@ class _ReviewRequestScreenWidgetState extends State<ReviewRequestScreenWidget> {
     _model = createModel(context, () => ReviewRequestScreenModel());
 
     _model.switchValue = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

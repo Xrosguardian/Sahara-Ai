@@ -26,6 +26,8 @@ class _MonthlyReportScreenWidgetState extends State<MonthlyReportScreenWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => MonthlyReportScreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

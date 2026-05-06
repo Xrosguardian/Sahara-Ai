@@ -45,6 +45,8 @@ class _CategoryToggleWidgetState extends State<CategoryToggleWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => CategoryToggleModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

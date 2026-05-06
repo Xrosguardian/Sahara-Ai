@@ -38,6 +38,8 @@ class _SpendControlsScreenWidgetState extends State<SpendControlsScreenWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => SpendControlsScreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

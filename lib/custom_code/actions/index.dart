@@ -5,3 +5,5 @@ export 'verify_liveness.dart' show verifyLiveness;
 export 'call_ward_send_money.dart' show callWardSendMoney;
 export 'biometric_auth.dart' show biometricAuth;
 export 'approve_fund_request.dart' show approveFundRequest;
+export 'sign_in_with_email_otp.dart' show signInWithEmailOtp;
+export 'verify_email_otp.dart' show verifyEmailOtp;

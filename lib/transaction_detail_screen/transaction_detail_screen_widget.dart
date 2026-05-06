@@ -35,6 +35,8 @@ class _TransactionDetailScreenWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => TransactionDetailScreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

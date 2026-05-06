@@ -36,6 +36,8 @@ class _AddFundsSuccessScreenWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => AddFundsSuccessScreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

@@ -36,6 +36,8 @@ class _KycDocumentUploadScreenWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => KycDocumentUploadScreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

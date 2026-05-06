@@ -41,6 +41,8 @@ class _WardDetailScreenWidgetState extends State<WardDetailScreenWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => WardDetailScreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

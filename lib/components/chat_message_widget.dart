@@ -37,6 +37,8 @@ class _ChatMessageWidgetState extends State<ChatMessageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => ChatMessageModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

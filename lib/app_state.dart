@@ -74,6 +74,12 @@ class FFAppState extends ChangeNotifier {
     _biometricEnabled = value;
     prefs.setBool('ff_biometricEnabled', value);
   }
+
+  String _userEmail = '';
+  String get userEmail => _userEmail;
+  set userEmail(String value) {
+    _userEmail = value;
+  }
 }
 
 void _safeInit(Function() initializeField) {

@@ -43,6 +43,8 @@ class _GuardianLinkingSuccessScreenWidgetState
       FFAppState().isLinked = true;
       safeSetState(() {});
     });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

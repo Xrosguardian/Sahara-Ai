@@ -17,6 +17,10 @@ class AuthenticationScreenModel
   late AuthHeaderModel authHeaderModel;
   // Model for TextField.
   late TextFieldModel textFieldModel;
+  // State field(s) for TextField widget.
+  FocusNode? textFieldFocusNode;
+  TextEditingController? textController;
+  String? Function(BuildContext, String?)? textControllerValidator;
 
   @override
   void initState(BuildContext context) {
@@ -28,5 +32,7 @@ class AuthenticationScreenModel
   void dispose() {
     authHeaderModel.dispose();
     textFieldModel.dispose();
+    textFieldFocusNode?.dispose();
+    textController?.dispose();
   }
 }

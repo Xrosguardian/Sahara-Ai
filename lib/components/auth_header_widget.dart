@@ -34,6 +34,8 @@ class _AuthHeaderWidgetState extends State<AuthHeaderWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => AuthHeaderModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

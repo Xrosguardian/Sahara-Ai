@@ -41,6 +41,8 @@ class _ReviewSendScreenWidgetState extends State<ReviewSendScreenWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => ReviewSendScreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

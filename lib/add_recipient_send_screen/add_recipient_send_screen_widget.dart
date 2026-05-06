@@ -50,6 +50,8 @@ class _AddRecipientSendScreenWidgetState
     _model.textController3 ??=
         TextEditingController(text: widget.enteredAmount?.toString());
     _model.textFieldFocusNode3 ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

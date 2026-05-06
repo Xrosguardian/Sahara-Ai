@@ -43,4 +43,7 @@ class ProfilesRow extends SupabaseDataRow {
 
   bool? get isLinked => getField<bool>('is_linked');
   set isLinked(bool? value) => setField<bool>('is_linked', value);
+
+  String? get email => getField<String>('email');
+  set email(String? value) => setField<String>('email', value);
 }

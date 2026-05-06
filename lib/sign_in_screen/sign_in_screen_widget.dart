@@ -30,6 +30,8 @@ class _SignInScreenWidgetState extends State<SignInScreenWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => SignInScreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

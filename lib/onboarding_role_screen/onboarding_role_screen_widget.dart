@@ -74,6 +74,8 @@ class _OnboardingRoleScreenWidgetState extends State<OnboardingRoleScreenWidget>
         ],
       ),
     });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

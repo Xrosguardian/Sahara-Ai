@@ -36,6 +36,8 @@ class _WardDashboardScreenNewWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => WardDashboardScreenNewModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

@@ -35,6 +35,8 @@ class _SendFailedScreenWidgetState extends State<SendFailedScreenWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => SendFailedScreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

@@ -30,6 +30,8 @@ class _KycSubmissionRejectedScreenWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => KycSubmissionRejectedScreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

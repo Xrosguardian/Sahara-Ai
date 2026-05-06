@@ -32,6 +32,8 @@ class _WardActionWidgetState extends State<WardActionWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => WardActionModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

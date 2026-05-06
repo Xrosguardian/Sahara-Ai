@@ -47,6 +47,8 @@ class _KycIdentityDetailsScreenWidgetState
     _model.dobTextController ??= TextEditingController(
         text: dateTimeFormat("d/M/y", _model.selectedDob));
     _model.dobFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

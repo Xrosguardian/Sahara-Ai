@@ -52,6 +52,8 @@ class _GenerateWardInviteScreenWidgetState
         context.pushNamed(SplashScreenWidget.routeName);
       }
     });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

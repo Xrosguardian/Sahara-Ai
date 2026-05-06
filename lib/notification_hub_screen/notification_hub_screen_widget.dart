@@ -29,6 +29,8 @@ class _NotificationHubScreenWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => NotificationHubScreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

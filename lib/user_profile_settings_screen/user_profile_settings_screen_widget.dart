@@ -35,6 +35,8 @@ class _UserProfileSettingsScreenWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => UserProfileSettingsScreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

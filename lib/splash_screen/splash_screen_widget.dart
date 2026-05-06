@@ -164,6 +164,8 @@ class _SplashScreenWidgetState extends State<SplashScreenWidget>
         ],
       ),
     });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

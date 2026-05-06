@@ -35,6 +35,8 @@ class _KycLivenessCheckScreenWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => KycLivenessCheckScreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

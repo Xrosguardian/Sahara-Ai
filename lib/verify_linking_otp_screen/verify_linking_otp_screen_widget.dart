@@ -35,6 +35,8 @@ class _VerifyLinkingOtpScreenWidgetState
     _model = createModel(context, () => VerifyLinkingOtpScreenModel());
 
     _model.pinCodeFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

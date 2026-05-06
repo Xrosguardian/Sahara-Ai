@@ -29,6 +29,8 @@ class _AiAssistantChatScreenWidgetState
   void initState() {
     super.initState();
     _model = createModel(context, () => AiAssistantChatScreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

@@ -10,6 +10,8 @@ class VerifyOtpScreenModel extends FlutterFlowModel<VerifyOtpScreenWidget> {
   TextEditingController? pinCodeController;
   FocusNode? pinCodeFocusNode;
   String? Function(BuildContext, String?)? pinCodeControllerValidator;
+  // Stores action output result for [Custom Action - verifyEmailOtp] action in Button widget.
+  String? verifyResult;
 
   @override
   void initState(BuildContext context) {

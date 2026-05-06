@@ -39,6 +39,8 @@ class _SendSuccessScreenWidgetState extends State<SendSuccessScreenWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => SendSuccessScreenModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

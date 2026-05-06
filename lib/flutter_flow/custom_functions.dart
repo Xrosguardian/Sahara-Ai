@@ -54,3 +54,7 @@ dynamic formatAiMessage(String aiText) {
     "content": aiText,
   };
 }
+
+bool isValidPhone(String phone) {
+  return phone.length >= 10;
+}

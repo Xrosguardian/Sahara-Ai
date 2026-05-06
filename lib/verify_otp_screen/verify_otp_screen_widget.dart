@@ -1,3 +1,5 @@
+import '/auth/supabase_auth/auth_util.dart';
+import '/backend/supabase/supabase.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -34,6 +36,8 @@ class _VerifyOtpScreenWidgetState extends State<VerifyOtpScreenWidget> {
     _model = createModel(context, () => VerifyOtpScreenModel());
 
     _model.pinCodeFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
@@ -122,7 +126,7 @@ class _VerifyOtpScreenWidgetState extends State<VerifyOtpScreenWidget> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'We\'ve sent a 4-digit code to',
+                                    'We\'ve sent a 6-digit code to',
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
@@ -151,7 +155,7 @@ class _VerifyOtpScreenWidgetState extends State<VerifyOtpScreenWidget> {
                                         ),
                                   ),
                                   Text(
-                                    '+92${FFAppState().authPhoneNumber}',
+                                    FFAppState().userEmail,
                                     style: FlutterFlowTheme.of(context)
                                         .bodyLarge
                                         .override(
@@ -281,8 +285,8 @@ class _VerifyOtpScreenWidgetState extends State<VerifyOtpScreenWidget> {
                               ),
                               FFButtonWidget(
                                 onPressed: () async {
-                                  await actions.sendSupabaseOtp(
-                                    FFAppState().authPhoneNumber,
+                                  await actions.signInWithEmailOtp(
+                                    FFAppState().userEmail,
                                   );
                                 },
                                 text: 'Resend Code',
@@ -339,12 +343,47 @@ class _VerifyOtpScreenWidgetState extends State<VerifyOtpScreenWidget> {
                         children: [
                           FFButtonWidget(
                             onPressed: () async {
-                              await actions.verifySupabaseOtp(
-                                FFAppState().authPhoneNumber,
+                              _model.verifyResult =
+                                  await actions.verifyEmailOtp(
+                                FFAppState().userEmail,
                                 _model.pinCodeController!.text,
                               );
+                              if (_model.verifyResult == 'success') {
+                                await Future.delayed(
+                                  Duration(
+                                    milliseconds: 1000,
+                                  ),
+                                );
+                                await ProfilesTable().update(
+                                  data: {
+                                    'phone': FFAppState().authPhoneNumber,
+                                    'email': FFAppState().userEmail,
+                                  },
+                                  matchingRows: (rows) => rows.eqOrNull(
+                                    'id',
+                                    currentUserUid,
+                                  ),
+                                );
 
-                              context.pushNamed(SplashScreenWidget.routeName);
+                                context.pushNamed(SplashScreenWidget.routeName);
+                              } else {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      'Invalid OTP. Please try again.',
+                                      style: TextStyle(
+                                        color: FlutterFlowTheme.of(context)
+                                            .primaryText,
+                                      ),
+                                    ),
+                                    duration: Duration(milliseconds: 4000),
+                                    backgroundColor:
+                                        FlutterFlowTheme.of(context).secondary,
+                                  ),
+                                );
+                              }
+
+                              safeSetState(() {});
                             },
                             text: 'Verify & Continue',
                             icon: Icon(

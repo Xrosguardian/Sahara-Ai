@@ -53,6 +53,8 @@ class _TransactionItemWidgetState extends State<TransactionItemWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => TransactionItemModel());
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

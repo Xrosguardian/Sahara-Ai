@@ -34,6 +34,8 @@ class _ChatAiScreenWidgetState extends State<ChatAiScreenWidget> {
       _model.aiResponding = false;
       safeSetState(() {});
     });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
