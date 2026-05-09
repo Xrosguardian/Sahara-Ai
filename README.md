@@ -2,7 +2,7 @@
   <img src="assets/sahara_banner.png" alt="SAHARA - Empowering Care" width="100%" />
 
   # 🌟 SAHARA 🌟
-  **Financial Care for Your Loved Ones**
+  **[Financial Care for Your Loved Ones](https://sahara-care.me/)**
 
 [![FlutterFlow](https://img.shields.io/badge/FlutterFlow-Ready-blue?style=for-the-badge&logo=flutter)](https://flutterflow.io/)
 [![Supabase](https://img.shields.io/badge/Supabase-Backend-47C78E?style=for-the-badge&logo=supabase)](https://supabase.com/)
@@ -12,6 +12,10 @@
 [![Email Auth](https://img.shields.io/badge/Auth-Email-ea4335?style=for-the-badge&logo=gmail&logoColor=white)](#)
 [![DigitalOcean](https://img.shields.io/badge/Hosting-DigitalOcean-0080FF?style=for-the-badge&logo=digitalocean&logoColor=white)](https://www.digitalocean.com/)
 [![Appsmith](https://img.shields.io/badge/Admin_Panel-Appsmith-FF6D28?style=for-the-badge&logo=appsmith&logoColor=white)](https://www.appsmith.com/)
+  <br/>
+
+  > **[🗺️ View the Interactive Sahara Flow Web App](https://sahara-flow.vercel.app/)** <br/>
+  > *Explore the complete 33-screen user journey and database schema in our monitor-first visualization helper.*
 </div>
 
 <br/>
