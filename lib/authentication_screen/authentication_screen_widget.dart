@@ -249,21 +249,34 @@ class _AuthenticationScreenWidgetState
                               ),
                               Expanded(
                                 flex: 1,
-                                child: wrapWithModel(
-                                  model: _model.textFieldModel,
-                                  updateCallback: () => safeSetState(() {}),
-                                  child: TextFieldWidget(
-                                    label: false,
-                                    helper: false,
-                                    hint: '300 1234567',
-                                    value: '',
-                                    leading_icon: Icon(
-                                      Icons.phone_android_rounded,
+                                child: InkWell(
+                                  splashColor: Colors.transparent,
+                                  focusColor: Colors.transparent,
+                                  hoverColor: Colors.transparent,
+                                  highlightColor: Colors.transparent,
+                                  onTap: () async {
+                                    FFAppState().authPhoneNumber = _model
+                                        .textFieldModel
+                                        .inputTextController
+                                        .text;
+                                    safeSetState(() {});
+                                  },
+                                  child: wrapWithModel(
+                                    model: _model.textFieldModel,
+                                    updateCallback: () => safeSetState(() {}),
+                                    child: TextFieldWidget(
+                                      label: false,
+                                      helper: false,
+                                      hint: '300 1234567',
+                                      value: '',
+                                      leading_icon: Icon(
+                                        Icons.phone_android_rounded,
+                                      ),
+                                      leading_icon_present: true,
+                                      trailing_icon_present: false,
+                                      variant: 'outlined',
+                                      error: false,
                                     ),
-                                    leading_icon_present: true,
-                                    trailing_icon_present: false,
-                                    variant: 'outlined',
-                                    error: false,
                                   ),
                                 ),
                               ),
@@ -444,6 +457,7 @@ class _AuthenticationScreenWidgetState
                                   true)) {
                             await actions.signInWithEmailOtp(
                               _model.textController.text,
+                              _model.textFieldModel.inputTextController.text,
                             );
                             FFAppState().authPhoneNumber =
                                 '+92${_model.textFieldModel.inputTextController.text}';

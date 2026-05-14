@@ -12,10 +12,14 @@ import 'package:flutter/material.dart';
 // and then add the boilerplate code using the green button on the right!
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-Future<String> signInWithEmailOtp(String email) async {
+Future<String> signInWithEmailOtp(String email, String phone) async {
   try {
     await Supabase.instance.client.auth.signInWithOtp(
       email: email,
+      data: {
+        'phone':
+            phone, // This securely attaches the phone number to the user's metadata in Supabase!
+      },
     );
     return 'success';
   } catch (e) {

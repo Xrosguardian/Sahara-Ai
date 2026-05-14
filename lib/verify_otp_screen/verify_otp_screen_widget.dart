@@ -287,6 +287,7 @@ class _VerifyOtpScreenWidgetState extends State<VerifyOtpScreenWidget> {
                                 onPressed: () async {
                                   await actions.signInWithEmailOtp(
                                     FFAppState().userEmail,
+                                    FFAppState().authPhoneNumber,
                                   );
                                 },
                                 text: 'Resend Code',
